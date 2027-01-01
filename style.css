@@ -1,0 +1,28 @@
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:#000;color:#f5f5f2;font:16px/1.7 'DM Sans',sans-serif}
+a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid #c8ff4d;outline-offset:3px}
+main,nav,footer{max-width:1040px;margin:auto;padding-left:22px;padding-right:22px}
+nav{display:flex;flex-wrap:wrap;gap:20px;padding-top:20px;padding-bottom:20px;font-size:14px;color:#bbb}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.1}
+h1{font-size:clamp(40px,8vw,74px);letter-spacing:-2px}h2{font-size:36px;margin-bottom:24px}h3{font-size:20px;margin-bottom:8px}
+section{padding:70px 0;border-top:1px solid #222}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;border:0}
+.hero p,article p{color:#999;margin-top:14px}
+.button{display:inline-block;margin-top:28px;background:#c8ff4d;color:#000;padding:12px 22px;font-weight:600}
+img{width:100%;max-width:360px;display:block;justify-self:center;border:6px solid #c8ff4d;border-radius:50%;aspect-ratio:1;object-fit:cover;object-position:center 25%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+article{background:#0f0f0f;border:1px solid #262626;padding:24px}
+.contacts a{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #333}.contacts span{color:#c8ff4d}
+footer{padding-top:24px;padding-bottom:24px;color:#777;font-size:13px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+.hero>div{animation:up .9s ease both}
+.hero img{animation:up .9s .2s ease both,glow 3s 1.2s ease-in-out infinite}
+article{transition:transform .25s,border-color .25s}article:hover,article:active{transform:translateY(-6px);border-color:#c8ff4d}
+@supports(animation-timeline:view()){section:not(.hero),article{animation:show linear both;animation-timeline:view();animation-range:entry 0% entry 60%}article{animation-name:fade}}
+}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes show{from{opacity:0;translate:0 30px}}
+@keyframes fade{from{opacity:0}}
+@keyframes glow{50%{box-shadow:0 0 35px #c8ff4d66}}
